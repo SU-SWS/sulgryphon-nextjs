@@ -212,7 +212,7 @@ const StanfordPerson = async ({node, ...props}: {node: NodeStanfordPerson}) => {
                   if (!link.url) return
                   return (
                     <li key={`person-link-${index}`} className="m-0">
-                      <Link href={link.url} className={"leading-normal text-blue-600 no-underline hocus:text-black"}>
+                      <Link href={link.url} className={"link-cta text-16 font-semibold md:text-18"}>
                         {link.title}
                       </Link>
                     </li>
