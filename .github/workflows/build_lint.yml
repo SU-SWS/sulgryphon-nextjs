@@ -36,8 +36,8 @@ env:
   LIBGUIDE_CLIENT_ID: ${{ secrets.LIBGUIDE_CLIENT_ID }}
   LIBGUIDE_CLIENT_SECRET: ${{ secrets.LIBGUIDE_CLIENT_SECRET }}
   STANFORD_ENCRYPT: ${{ secrets.STANFORD_ENCRYPT }}
-  # With 500 pages built, only check the first 2 pages of each url prefix for accessibility.
-  A11Y_PER_PREFIX: 2
+  # Check every prerendered page for accessibility. With many more pages built, set A11Y_PER_PREFIX to check only the
+  # first N pages of each url prefix.
 
 jobs:
   lint:

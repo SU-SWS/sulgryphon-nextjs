@@ -1225,7 +1225,7 @@ export type NodeInterface = {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1254,7 +1254,7 @@ export type NodeStanfordCourse = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1318,7 +1318,7 @@ export type NodeStanfordEvent = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1408,7 +1408,7 @@ export type NodeStanfordEventSeries = EdgeNode & MetaTagInterface & NodeInterfac
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1454,7 +1454,7 @@ export type NodeStanfordEventSuEventComponentsUnion = ParagraphCollection | Para
 /** Entity type node. */
 export type NodeStanfordMedia = EdgeNode & MetaTagInterface & NodeInterface & {
   __typename?: 'NodeStanfordMedia';
-  /** Body */
+  /** Additional details, show notes, or context about this item. The optional summary is used on cards and lists when no Dek is provided. This field is optional. */
   body?: Maybe<TextSummary>;
   /** The time that the node was last edited. */
   changed: DateTime;
@@ -1468,43 +1468,43 @@ export type NodeStanfordMedia = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
   /** Sticky at top of lists */
   sticky: Scalars['Boolean']['output'];
-  /** Audio/Video */
+  /** The main audio or video for this page. Select or add a video (e.g., YouTube or Vimeo), an embed, or an item from the Stanford Digital Repository. */
   suMediaAudioVideo: NodeStanfordMediaSuMediaAudioVideoUnion;
-  /** Media Category */
+  /** The label shown on cards and lists to indicate what kind of item this is: Video, Podcast, Audio, or Media. This field is optional. */
   suMediaCategory?: Maybe<Scalars['String']['output']>;
-  /** Additional Videos/Clips */
+  /** Other Audio/Visual items to show after the main audio or video, such as clips or related segments. Each clip's own page links back to this one. This field is optional. */
   suMediaClips?: Maybe<Array<NodeStanfordMedia>>;
-  /** Published Date */
+  /** The date this audio or video was originally released. This field is optional. */
   suMediaDate?: Maybe<DateTime>;
-  /** Dek */
+  /** A one- or two-sentence summary displayed below the title. Also used as the description when the page is shared on social media or shown in search results. This field is optional. */
   suMediaDek?: Maybe<Scalars['String']['output']>;
-  /** Total length of the primary Audio/Video in seconds. */
+  /** The total length of the main audio or video. Enter hours, minutes, and seconds. This field is optional. */
   suMediaDuration?: Maybe<Scalars['Int']['output']>;
-  /** Episode */
+  /** The episode number or name within the season, if applicable. This field is optional. */
   suMediaEpisode?: Maybe<Scalars['String']['output']>;
-  /** Audio/Visual Filters */
+  /** Categories used as filters in the Filtered Lists Paragraph for Audio/Visual content. Not displayed on this page. This field is optional. */
   suMediaFilters?: Maybe<Array<TermMediaContentFilter>>;
-  /** Featured Image */
+  /** The image shown on cards and lists, and when the page is shared on social media. Use an image at least 1192 × 596 pixels. This field is optional. */
   suMediaImage?: Maybe<MediaImage>;
-  /** Related Person */
+  /** People featured in or who contributed to this item. They are listed as contributors on this page, and this item appears on their Person page. This field is optional. */
   suMediaPerson?: Maybe<Array<NodeStanfordPerson>>;
-  /** Season */
+  /** The season number or name within the series, if applicable. This field is optional. */
   suMediaSeason?: Maybe<Scalars['String']['output']>;
-  /** Series */
+  /** The name of the series this item belongs to (e.g., a podcast or video series). Items with exactly the same Series name are shown together as Related Series. This field is optional. */
   suMediaSeries?: Maybe<Scalars['String']['output']>;
-  /** External Source */
+  /** A link to where this item is hosted (e.g., Apple Podcasts or YouTube). If this field is filled in, this item in Lists, Teaser, and Filtered Lists will link out to this URL, instead of to the item on this site. This field is optional. */
   suMediaSource?: Maybe<Link>;
-  /** Subtitles */
+  /** Upload an .srt caption file (5 MB max). A text transcript is created from it automatically and displayed on the page. Removing the file removes the transcript. This field is optional. */
   suMediaSubtitles?: Maybe<File>;
   /** Full Transcript */
   suMediaTranscript?: Maybe<Text>;
-  /** Audio/Visual Types */
+  /** Broad categories that classify this item. Used to filter Lists Paragraphs. This field is optional. */
   suMediaTypes?: Maybe<Array<TermMediaContentType>>;
   /** Title */
   title: Scalars['String']['output'];
@@ -1527,7 +1527,7 @@ export type NodeStanfordMediaEdge = Edge & {
   node: NodeStanfordMedia;
 };
 
-/** Audio/Video */
+/** The main audio or video for this page. Select or add a video (e.g., YouTube or Vimeo), an embed, or an item from the Stanford Digital Repository. */
 export type NodeStanfordMediaSuMediaAudioVideoUnion = MediaEmbeddable | MediaVideo;
 
 /** Entity type node. */
@@ -1549,7 +1549,7 @@ export type NodeStanfordNews = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1629,7 +1629,7 @@ export type NodeStanfordOpportunity = EdgeNode & MetaTagInterface & NodeInterfac
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1716,7 +1716,7 @@ export type NodeStanfordPage = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1780,7 +1780,7 @@ export type NodeStanfordPerson = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1841,10 +1841,14 @@ export type NodeStanfordPerson = EdgeNode & MetaTagInterface & NodeInterface & {
   suPersonTelephone?: Maybe<Scalars['String']['output']>;
   /** Select the type and group that this person belongs to. */
   suPersonTypeGroup?: Maybe<Array<TermStanfordPersonType>>;
+  /** Imported from the Stanford Profiles "Current Role at Stanford" section. */
+  sulPersonCurrentRole?: Maybe<Scalars['String']['output']>;
   /** LibCal Id Number */
   sulPersonLibcalId?: Maybe<Scalars['Int']['output']>;
   /** LibGuide ID Number */
   sulPersonLibguideId?: Maybe<Scalars['Int']['output']>;
+  /** Full ORCID iD URL, for example https://orcid.org/0000-0002-1825-0097. Imported from Stanford Profiles. */
+  sulPersonOrcid?: Maybe<Link>;
   /** Title */
   title: Scalars['String']['output'];
   /** The Universally Unique IDentifier (UUID). */
@@ -1887,7 +1891,7 @@ export type NodeStanfordPolicy = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -1951,7 +1955,7 @@ export type NodeStanfordPublication = EdgeNode & MetaTagInterface & NodeInterfac
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -2013,7 +2017,7 @@ export type NodeSulLibrary = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -2088,7 +2092,7 @@ export type NodeSulStudyPlace = EdgeNode & MetaTagInterface & NodeInterface & {
   metatag: Array<MetaTagUnion>;
   /** URL alias */
   path?: Maybe<Scalars['String']['output']>;
-  /** Promoted to front page */
+  /** Promoted */
   promote: Scalars['Boolean']['output'];
   /** Published */
   status: Scalars['Boolean']['output'];
@@ -4200,7 +4204,7 @@ export type SulStudyPlacesResult = View & {
   view: Scalars['String']['output'];
 };
 
-/** Broad categories that specify a type of Basic Page. (i.e. Research Projects) */
+/** Broad categories that classify Basic Pages (e.g., Research Project). Use these terms to filter Lists Paragraphs. */
 export type TermBasicPageType = MetaTagInterface & TermInterface & {
   __typename?: 'TermBasicPageType';
   /** The time that the term was last edited. */
@@ -4227,7 +4231,7 @@ export type TermBasicPageType = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Site-defined categories applied to Courses. Use these terms with the Filtered Lists Paragraph for Courses. */
 export type TermCourseFilter = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermCourseFilter';
   /** The time that the term was last edited. */
@@ -4269,7 +4273,7 @@ export type TermCourseFilterEdge = Edge & {
   node: TermCourseFilter;
 };
 
-/** A curated list of groups that an Event is open to. */
+/** Groups of people an Event is open to. Imported from Stanford Events (Localist). */
 export type TermEventAudience = MetaTagInterface & TermInterface & {
   __typename?: 'TermEventAudience';
   /** The time that the term was last edited. */
@@ -4296,7 +4300,7 @@ export type TermEventAudience = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Site-defined categories applied to Events. Not displayed on the Event page or teaser. Use these terms with the Filtered Lists Paragraph for Events. */
 export type TermEventFilter = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermEventFilter';
   /** The time that the term was last edited. */
@@ -4364,7 +4368,7 @@ export type TermInterface = {
   weight: Scalars['Int']['output'];
 };
 
-/** For Audio/Visual Content */
+/** Site-defined categories applied to Audio/Visual content. Use these terms with the Filtered Lists Paragraph for Audio/Visual content. */
 export type TermMediaContentFilter = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermMediaContentFilter';
   /** The time that the term was last edited. */
@@ -4406,7 +4410,7 @@ export type TermMediaContentFilterEdge = Edge & {
   node: TermMediaContentFilter;
 };
 
-/** For Audio/Visual Content */
+/** Broad categories that classify Audio/Visual content. Use these terms to filter Lists Paragraphs. */
 export type TermMediaContentType = MetaTagInterface & TermInterface & {
   __typename?: 'TermMediaContentType';
   /** The time that the term was last edited. */
@@ -4433,7 +4437,7 @@ export type TermMediaContentType = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Organizations or groups that sponsor an Opportunity. */
 export type TermOpportunitySponsor = MetaTagInterface & TermInterface & {
   __typename?: 'TermOpportunitySponsor';
   /** The time that the term was last edited. */
@@ -4460,7 +4464,7 @@ export type TermOpportunitySponsor = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Site-defined categories applied to Opportunities. Displayed in the Opportunity sidebar. Use these terms with the Filtered Lists Paragraph for Opportunities. */
 export type TermOpportunityTagFilter = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermOpportunityTagFilter';
   /** The time that the term was last edited. */
@@ -4502,7 +4506,7 @@ export type TermOpportunityTagFilterEdge = Edge & {
   node: TermOpportunityTagFilter;
 };
 
-/** Entity type taxonomy_term. */
+/** Broad categories that classify Opportunities (e.g., Job, Grant, Fellowship). Displayed on Opportunity cards and pages. Use these terms to filter Lists Paragraphs. */
 export type TermOpportunityType = MetaTagInterface & TermInterface & {
   __typename?: 'TermOpportunityType';
   /** The time that the term was last edited. */
@@ -4529,7 +4533,7 @@ export type TermOpportunityType = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Academic credit units an Opportunity provides. Displayed in the Opportunity sidebar; use Opportunity Filters for filtering. */
 export type TermOpportunityUnit = MetaTagInterface & TermInterface & {
   __typename?: 'TermOpportunityUnit';
   /** The time that the term was last edited. */
@@ -4556,7 +4560,7 @@ export type TermOpportunityUnit = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Site-defined categories applied to People. Use these terms with the Filtered Lists Paragraph for People. */
 export type TermPersonFilter = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermPersonFilter';
   /** The time that the term was last edited. */
@@ -4598,7 +4602,7 @@ export type TermPersonFilterEdge = Edge & {
   node: TermPersonFilter;
 };
 
-/** Entity type taxonomy_term. */
+/** Site-defined categories applied to Publications. Reserved for a future Filtered Lists Paragraph for Publications. */
 export type TermPublicationFilter = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermPublicationFilter';
   /** The time that the term was last edited. */
@@ -4640,7 +4644,7 @@ export type TermPublicationFilterEdge = Edge & {
   node: TermPublicationFilter;
 };
 
-/** Entity type taxonomy_term. */
+/** Departments and groups that host Events. Imported from Stanford Events (Localist). */
 export type TermStanfordEventGroup = MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordEventGroup';
   /** The time that the term was last edited. */
@@ -4667,7 +4671,7 @@ export type TermStanfordEventGroup = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Keywords and tags that describe Events. Imported from Stanford Events (Localist). */
 export type TermStanfordEventKeyword = MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordEventKeyword';
   /** The time that the term was last edited. */
@@ -4694,7 +4698,7 @@ export type TermStanfordEventKeyword = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Subject areas of Events. Imported from Stanford Events (Localist). */
 export type TermStanfordEventSubject = MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordEventSubject';
   /** The time that the term was last edited. */
@@ -4721,7 +4725,7 @@ export type TermStanfordEventSubject = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Broad categories that specify a type of Event. (i.e. Lecture) */
+/** Broad categories that classify Events and Event Series (e.g., Lecture). Imported from Stanford Events (Localist). Use these terms to drive the pre-built Events list pages and to filter Lists Paragraphs. */
 export type TermStanfordEventType = MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordEventType';
   /** The time that the term was last edited. */
@@ -4748,7 +4752,7 @@ export type TermStanfordEventType = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Entity type taxonomy_term. */
+/** Site-defined categories applied to News Spotlights. Displayed on the Spotlight page. Use these terms with the Filtered Lists Paragraph for News. */
 export type TermStanfordNewsSpotlightFilter = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordNewsSpotlightFilter';
   /** The time that the term was last edited. */
@@ -4790,7 +4794,7 @@ export type TermStanfordNewsSpotlightFilterEdge = Edge & {
   node: TermStanfordNewsSpotlightFilter;
 };
 
-/** Broad categories that specify a type of News article. (i.e. Blog) */
+/** Broad categories that classify News articles (e.g., Blog). Use these terms to drive the pre-built News list pages and to filter Lists Paragraphs. */
 export type TermStanfordNewsTopic = EdgeNode & MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordNewsTopic';
   /** The time that the term was last edited. */
@@ -4832,7 +4836,7 @@ export type TermStanfordNewsTopicEdge = Edge & {
   node: TermStanfordNewsTopic;
 };
 
-/** Terms to support grouping of People. */
+/** Types and groups used to organize People. Use these terms to drive the pre-built People list pages and to filter Lists Paragraphs. */
 export type TermStanfordPersonType = MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordPersonType';
   /** The time that the term was last edited. */
@@ -4859,7 +4863,7 @@ export type TermStanfordPersonType = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Broad categories that specify a type of Publication. (i.e. white-paper) */
+/** Broad categories that classify Publications (e.g., White Paper). Use these terms to drive the pre-built Publications list pages and to filter Lists Paragraphs. */
 export type TermStanfordPublicationTopic = MetaTagInterface & TermInterface & {
   __typename?: 'TermStanfordPublicationTopic';
   /** The time that the term was last edited. */
@@ -4913,7 +4917,7 @@ export type TermStudyPlaceCapacity = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Quarters offered for courses, via ExploreCourses */
+/** Academic quarters in which Courses are offered. Imported from ExploreCourses. */
 export type TermSuCourseQuarter = MetaTagInterface & TermInterface & {
   __typename?: 'TermSuCourseQuarter';
   /** The time that the term was last edited. */
@@ -4940,7 +4944,7 @@ export type TermSuCourseQuarter = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Course subjects from ExploreCourses */
+/** Subjects that Courses belong to. Imported from ExploreCourses. */
 export type TermSuCourseSubject = MetaTagInterface & TermInterface & {
   __typename?: 'TermSuCourseSubject';
   /** The time that the term was last edited. */
@@ -4969,7 +4973,7 @@ export type TermSuCourseSubject = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Tags from ExploreCourses */
+/** Tags assigned to Courses in ExploreCourses. Imported from ExploreCourses. */
 export type TermSuCourseTag = MetaTagInterface & TermInterface & {
   __typename?: 'TermSuCourseTag';
   /** The time that the term was last edited. */
@@ -4996,7 +5000,7 @@ export type TermSuCourseTag = MetaTagInterface & TermInterface & {
   weight: Scalars['Int']['output'];
 };
 
-/** Terms that can be used to describe all content types (i.e. Featured) */
+/** Site-wide tags that can be applied to any content type (e.g., Featured). */
 export type TermSuSharedTag = MetaTagInterface & TermInterface & {
   __typename?: 'TermSuSharedTag';
   /** The time that the term was last edited. */
@@ -6088,7 +6092,7 @@ export type NodeQuery = { __typename?: 'Query', node?:
 export type NodesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type NodesQuery = { __typename?: 'Query', nodeStanfordCourses: { __typename?: 'NodeStanfordCourseConnection', nodes: Array<{ __typename: 'NodeStanfordCourse', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordEventSeriesItems: { __typename?: 'NodeStanfordEventSeriesConnection', nodes: Array<{ __typename: 'NodeStanfordEventSeries', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordEvents: { __typename?: 'NodeStanfordEventConnection', nodes: Array<{ __typename: 'NodeStanfordEvent', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordNewsItems: { __typename?: 'NodeStanfordNewsConnection', nodes: Array<{ __typename: 'NodeStanfordNews', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPages: { __typename?: 'NodeStanfordPageConnection', nodes: Array<{ __typename: 'NodeStanfordPage', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPeople: { __typename?: 'NodeStanfordPersonConnection', nodes: Array<{ __typename: 'NodeStanfordPerson', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPolicies: { __typename?: 'NodeStanfordPolicyConnection', nodes: Array<{ __typename: 'NodeStanfordPolicy', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPublications: { __typename?: 'NodeStanfordPublicationConnection', nodes: Array<{ __typename: 'NodeStanfordPublication', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeSulLibraries: { __typename?: 'NodeSulLibraryConnection', nodes: Array<{ __typename: 'NodeSulLibrary', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> } };
+export type NodesQuery = { __typename?: 'Query', nodeStanfordCourses: { __typename?: 'NodeStanfordCourseConnection', nodes: Array<{ __typename: 'NodeStanfordCourse', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordEventSeriesItems: { __typename?: 'NodeStanfordEventSeriesConnection', nodes: Array<{ __typename: 'NodeStanfordEventSeries', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordEvents: { __typename?: 'NodeStanfordEventConnection', nodes: Array<{ __typename: 'NodeStanfordEvent', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, suEventSource?: { __typename?: 'Link', url?: string | null } | null, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordNewsItems: { __typename?: 'NodeStanfordNewsConnection', nodes: Array<{ __typename: 'NodeStanfordNews', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, suNewsSource?: { __typename?: 'Link', url?: string | null } | null, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPages: { __typename?: 'NodeStanfordPageConnection', nodes: Array<{ __typename: 'NodeStanfordPage', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPeople: { __typename?: 'NodeStanfordPersonConnection', nodes: Array<{ __typename: 'NodeStanfordPerson', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPolicies: { __typename?: 'NodeStanfordPolicyConnection', nodes: Array<{ __typename: 'NodeStanfordPolicy', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeStanfordPublications: { __typename?: 'NodeStanfordPublicationConnection', nodes: Array<{ __typename: 'NodeStanfordPublication', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> }, nodeSulLibraries: { __typename?: 'NodeSulLibraryConnection', nodes: Array<{ __typename: 'NodeSulLibrary', uuid: string, title: string, status: boolean, path?: string | null, sticky: boolean, sulLibraryExtUrl?: { __typename?: 'Link', url?: string | null } | null, changed: { __typename?: 'DateTime', timezone: string, time: string }, created: { __typename?: 'DateTime', timezone: string, time: string } }> } };
 
 export type LibrariesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -21160,11 +21164,17 @@ export const NodesDocument = new TypedDocumentString(`
   nodeStanfordEvents(first: 1000, sortKey: CREATED_AT) {
     nodes {
       ...FragmentNodeInterface
+      suEventSource {
+        url
+      }
     }
   }
   nodeStanfordNewsItems(first: 1000, sortKey: CREATED_AT) {
     nodes {
       ...FragmentNodeInterface
+      suNewsSource {
+        url
+      }
     }
   }
   nodeStanfordPages(first: 1000, sortKey: CREATED_AT) {
@@ -21190,6 +21200,9 @@ export const NodesDocument = new TypedDocumentString(`
   nodeSulLibraries(first: 1000, sortKey: CREATED_AT) {
     nodes {
       ...FragmentNodeInterface
+      sulLibraryExtUrl {
+        url
+      }
     }
   }
 }
