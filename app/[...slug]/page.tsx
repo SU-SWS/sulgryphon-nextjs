@@ -1,6 +1,6 @@
 import NodePageDisplay from "@/components/node"
 import {notFound, permanentRedirect, redirect} from "next/navigation"
-import {getAllNodes, getEntityFromPath} from "@/lib/gql/gql-queries"
+import {getAllNodes, getEntityFromPath, isExternalRedirect} from "@/lib/gql/gql-queries"
 import {NodeUnion} from "@/lib/gql/__generated__/graphql"
 import FlushCache from "@/components/patterns/elements/flush-cache"
 import {getPathFromContext, PageProps, Slug} from "@/lib/drupal/utils"
@@ -42,11 +42,22 @@ export const generateStaticParams = async (): Promise<Array<Slug>> => {
   // the home page alias, which next.config.ts redirects to `/`, so it never serves stale content.
   if (pagesToBuild === 0) return [{slug: ["home"]}]
 
-  const params = (await getAllNodes())
-    .map(node => node.path)
-    .filter(path => !!path && path !== "/" && !path.startsWith("/node/"))
-    .map(path => ({slug: (path as string).split("/").filter(part => !!part)}))
+  // Only nodes that render a page: an external redirect would just prerender a redirect.
+  const nodes = (await getAllNodes()).filter(
+    node => !!node.path && node.path !== "/" && !node.path.startsWith("/node/") && !isExternalRedirect(node)
+  )
+
+  // Take the nodes of each content type in turn, so a partial build (and the HTML and accessibility checks in CI,
+  // which cover the prerendered pages) includes every content type instead of only the first ones queried.
+  const byType = Map.groupBy(nodes, node => node.__typename)
+  const interleaved: NodeUnion[] = []
+  for (let i = 0; interleaved.length < nodes.length; i++) {
+    byType.forEach(typeNodes => typeNodes[i] && interleaved.push(typeNodes[i]))
+  }
+
+  const params = interleaved
     .slice(0, pagesToBuild < 0 ? undefined : pagesToBuild)
+    .map(node => ({slug: (node.path as string).split("/").filter(part => !!part)}))
 
   // If Drupal couldn't be reached, build the placeholder and let every page render on its first request.
   return params.length ? params : [{slug: ["home"]}]

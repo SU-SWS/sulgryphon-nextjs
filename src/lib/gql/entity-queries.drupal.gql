@@ -20,11 +20,19 @@ query Nodes {
     nodeStanfordEvents(first: 1000, sortKey: CREATED_AT) {
         nodes {
             ...FragmentNodeInterface
+            # Set when the page redirects to an external url instead.
+            suEventSource {
+                url
+            }
         }
     }
     nodeStanfordNewsItems(first: 1000, sortKey: CREATED_AT) {
         nodes {
             ...FragmentNodeInterface
+            # Set when the page redirects to an external url instead.
+            suNewsSource {
+                url
+            }
         }
     }
     nodeStanfordPages(first: 1000, sortKey: CREATED_AT) {
@@ -50,6 +58,10 @@ query Nodes {
     nodeSulLibraries(first: 1000, sortKey: CREATED_AT) {
         nodes {
             ...FragmentNodeInterface
+            # Set when the page redirects to an external url instead.
+            sulLibraryExtUrl {
+                url
+            }
         }
     }
 }
