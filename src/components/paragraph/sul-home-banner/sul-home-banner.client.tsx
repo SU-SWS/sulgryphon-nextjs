@@ -54,7 +54,7 @@ export const SulHomeBannerFormClient = () => {
 
   // Google Analytics: Track the selected search option when the user submits the form.
   // Helps measure actual search behavior by logging which resource option was used.
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     // Bot trap: a human never fills the visually/SR-hidden honeypot field.
@@ -82,13 +82,14 @@ export const SulHomeBannerFormClient = () => {
       onSubmit={handleSubmit}
       className="my-15 flex w-full flex-wrap items-center justify-between gap-10 rounded-2xl border border-black-60 bg-white px-16 py-8 xs:flex-nowrap md:my-0 md:w-fit md:justify-start md:border-none md:px-24 md:py-16 lg:gap-32 lg:px-40 lg:py-24"
     >
-      <div className="flex w-full items-center overflow-hidden xs:w-fit">
+      <div className="flex w-full items-center overflow-hidden md:w-fit">
         <label className="sr-only" htmlFor={inputId}>
           Search for books, articles, and more
         </label>
         <MagnifyingGlassIcon width={40} className="hidden sm:block" />
         <input
-          className="block h-40 w-full min-w-[25rem] border-0 text-16 focus-within:border md:min-w-[32rem] md:text-20 xl:min-w-[35rem] xl:text-22"
+          // The wrapper is overflow-hidden, so the focus outline is drawn inside the field.
+          className="block h-40 w-full min-w-[25rem] border-0 text-16 focus-within:border focus-visible:-outline-offset-3 md:min-w-lg md:text-20 xl:min-w-[35rem] xl:text-22"
           name="q"
           id={inputId}
           placeholder="Search for books, articles, and more"
@@ -118,7 +119,7 @@ export const SulHomeBannerFormClient = () => {
       </div>
       <HoneypotField ref={honeypotRef} />
       <button
-        className="button relative m-0 block h-40 w-40 shrink-0 p-0 md:h-auto md:w-auto md:px-20 md:py-10"
+        className="button relative m-0 block size-40 shrink-0 btn-primary p-0 md:size-auto md:px-20 md:py-10"
         type="submit"
       >
         <MagnifyingGlassIcon
