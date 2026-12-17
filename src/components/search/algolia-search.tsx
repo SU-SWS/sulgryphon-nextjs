@@ -1,12 +1,22 @@
 "use client"
 
 import {liteClient} from "algoliasearch/lite"
-import {InstantSearch, useInfiniteHits, useInstantSearch, useSearchBox} from "react-instantsearch"
-import {history} from "instantsearch.js/es/lib/routers"
+import {
+  historyRouter,
+  InstantSearch,
+  UiState,
+  useInfiniteHits,
+  useInstantSearch,
+  useSearchBox,
+} from "react-instantsearch"
 import {usePathname} from "next/navigation"
 import {useEffect, useMemo, useRef, useState} from "react"
 import {MagnifyingGlassIcon} from "@heroicons/react/16/solid"
 import AlgoliaHit, {AlgoliaHitRecord} from "@/components/search/algolia-hit"
+
+type RouteState = {
+  q?: string
+}
 
 type Props = {
   appId: string
@@ -22,20 +32,19 @@ const AlgoliaSearch = ({appId, indexName, apiKey}: Props) => {
   // Searching only in the browser (not during server rendering) keeps /search a static page served from the
   // CDN. The page is noindex, so server-rendered results added nothing but a function call per visit.
   return (
-    <InstantSearch
+    <InstantSearch<UiState, RouteState>
       key={pathname}
       indexName={indexName}
       searchClient={searchClient}
-      future={{preserveSharedStateOnUnmount: true}}
       insights
       routing={{
-        router: history<Record<string, string>>({cleanUrlOnDispose: false}),
+        router: historyRouter<RouteState>({cleanUrlOnDispose: false}),
         stateMapping: {
-          stateToRoute(uiState): Record<string, string> {
+          stateToRoute(uiState): RouteState {
             const query = uiState[indexName]?.query
             return query ? {q: query} : {}
           },
-          routeToState(routeState: Record<string, string>) {
+          routeToState(routeState) {
             // The history router parses repeated params (`?q=a&q=b`) into an array; only a
             // string works here.
             const q: unknown = routeState.q

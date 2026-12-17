@@ -12,7 +12,7 @@ export type AlgoliaHitRecord = {
 }
 
 // The hit type as useInfiniteHits() hands it to us derived from the hook so nothing is
-// imported from the transitive instantsearch.js dependency.
+// imported from react-instantsearch's internal dependencies.
 type AlgoliaHit = ReturnType<typeof useInfiniteHits<AlgoliaHitRecord>>["items"][number]
 
 /**

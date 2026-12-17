@@ -291,6 +291,23 @@ export const getAllNodes = async (): Promise<NodeUnion[]> => {
 }
 
 /**
+ * Whether the node's page redirects to an external url (an event or news item from another source, or a library
+ * with its own website) instead of rendering. Matches the redirects in the node page displays.
+ */
+export const isExternalRedirect = (node: NodeUnion): boolean => {
+  switch (node.__typename) {
+    case "NodeStanfordEvent":
+      return !!node.suEventSource?.url
+    case "NodeStanfordNews":
+      return !!node.suNewsSource?.url
+    case "NodeSulLibrary":
+      return !!node.sulLibraryExtUrl?.url
+    default:
+      return false
+  }
+}
+
+/**
  * Fetch every library branch that has hours configured.
  */
 export const getLibrariesWithHours = async (): Promise<NodeSulLibrary[]> => {
