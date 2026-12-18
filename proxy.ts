@@ -3,7 +3,7 @@ import {HONEYPOT_FIELD_NAME} from "@/lib/honeypot"
 import {secretsMatch} from "@/lib/security"
 
 // EXPERIMENTAL: testing whether proxy.ts (Next 16's replacement for
-// middleware.ts) actually works with this repo's webpack bundler. Local
+// middleware.ts) actually works with this repo's Turbopack build. Local
 // builds can't confirm it either way (they fail earlier at an unrelated
 // step), so we're checking on a real Vercel preview. Test: hit
 // /all?q=test&_hp=spam - if it doesn't reach Bento, this works; if it does,

@@ -1,5 +1,5 @@
 {
-  "buildCommand": "yarn build --webpack",
+  "buildCommand": "yarn build",
   "installCommand": "yarn workspaces focus --production",
   "redirects": [
     {
