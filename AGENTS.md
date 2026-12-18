@@ -5,8 +5,8 @@ from Drupal over GraphQL and is rendered with Decanter (Stanford's design system
 
 ## Stack
 
-- **Next.js 16** App Router with **Cache Components** enabled (`cacheComponents: true`), built with webpack
-  (`--webpack`). React 19, TypeScript 6.
+- **Next.js 16** App Router with **Cache Components** enabled (`cacheComponents: true`), built with Turbopack
+  (the Next 16 default). React 19, TypeScript 6.
 - **Drupal 11** backend, queried over GraphQL at `${NEXT_PUBLIC_DRUPAL_BASE_URL}/graphql`.
 - **Tailwind CSS 4** with **Decanter 8** (`8.0.0-beta.2`), configured CSS-first. There is no `tailwind.config.js`.
 - **Base UI** (`@base-ui/react`) for interactive primitives (select, tabs). Not `@mui/base`.
@@ -17,8 +17,8 @@ from Drupal over GraphQL and is rendered with Decanter (Stanford's design system
 ## Commands
 
 ```bash
-yarn dev        # next dev --webpack (with --inspect)
-yarn build      # next build --webpack
+yarn dev        # next dev (with --inspect)
+yarn build      # next build
 yarn preview    # build then next start
 yarn lint       # eslint ./src ./app && tsc  (what CI runs)
 yarn graphql    # regenerate GraphQL types from Drupal (reads .env.local)
