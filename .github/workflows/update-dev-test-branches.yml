@@ -10,12 +10,6 @@ concurrency:
 jobs:
   update-branches:
     runs-on: ubuntu-latest
-    container:
-      image: node:18.10
-      env:
-        NODE_ENV: development
-        NEXT_PUBLIC_DRUPAL_BASE_URL: ${{ secrets.NEXT_PUBLIC_DRUPAL_BASE_URL }}
-        NEXT_IMAGE_DOMAIN: ${{ secrets.NEXT_IMAGE_DOMAIN }}
     steps:
       - uses: actions/checkout@v7
         with:
