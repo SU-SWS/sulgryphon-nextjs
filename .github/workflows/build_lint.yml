@@ -11,13 +11,8 @@ permissions:
 jobs:
   ci:
     name: CI
-    uses: SU-SWS/cardinalsites-nextjs/.github/workflows/build_lint_shared.yml@1.x
+    uses: SU-SWS/cardinalsites-nextjs/.github/workflows/build_lint_shared.yml@shared-workflow-defaults
     secrets: inherit
     with:
-      drupal_match_branch: true
       drupal_site: library
-      drupal_db_source: sync
-      drupal_db_cache_period: '%G-W%V'
-      # This site builds with `next build --webpack`.
-      bundler: webpack
       secret_env: LIBGUIDE_CLIENT_ID LIBGUIDE_CLIENT_SECRET STANFORD_ENCRYPT
